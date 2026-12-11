@@ -1,0 +1,60 @@
+// =============================================================================
+// Variables
+// =============================================================================
+// Design tokens taken verbatim from the Figma file
+// "CSS Tarea entregable 4 - Portfolio" > page "Microsite 02 - Portfolio" >
+// frame "Design System".
+//
+// This file is the single source of truth for the design. If a value changes
+// in Figma, change it HERE first and let the rest of the project follow.
+
+// -----------------------------------------------------------------------------
+// Colors
+// -----------------------------------------------------------------------------
+// The Design System frame lists five base colors. The two remaining tokens
+// cover states the frame shows but does not list as base colors.
+
+$color-bg: #151515; // page background
+$color-surface: #242424; // cards, form fields, project thumbnails
+$color-text: #d9d9d9; // body copy
+$color-heading: #ffffff; // headings and emphasized text
+$color-accent: #4ee1a0; // accent: underlines, links, hover states
+$color-error: #ff6f5b; // form validation error
+$color-border: #979797; // image placeholder border
+
+// -----------------------------------------------------------------------------
+// Typography
+// -----------------------------------------------------------------------------
+$font-family-base: 'Space Grotesk', sans-serif;
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+
+// Type presets: size / line-height / letter-spacing
+// Names mirror the labels used in the Design System frame.
+
+// Heading (XL) - 88px / 88px / -2.5px
+$font-size-heading-xl: 88px;
+$line-height-heading-xl: 88px;
+$letter-spacing-heading-xl: -2.5px;
+
+// Heading (L) - 48px / 56px / -1.5px
+$font-size-heading-l: 48px;
+$line-height-heading-l: 56px;
+$letter-spacing-heading-l: -1.5px;
+
+// Heading (M) - 24px / 32px / normal
+$font-size-heading-m: 24px;
+$line-height-heading-m: 32px;
+
+// Body (L) - 18px / 28px / normal
+$font-size-body-l: 18px;
+$line-height-body-l: 28px;
+
+// Body (M) - 16px / 26px / normal
+$font-size-body-m: 16px;
+$line-height-body-m: 26px;
+
+// Uppercase links ("CONTACT ME") use Body (M) plus wide tracking.
+$letter-spacing-wide: 2.29px;

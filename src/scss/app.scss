@@ -1,0 +1,19 @@
+// =============================================================================
+// Entry point
+// =============================================================================
+// Sass module system (@use / @forward).
+//
+// Order matters: the browser receives the CSS in this exact order, so layers
+// that must win the cascade are loaded last.
+//
+// How to consume the design tokens from any partial:
+//   @use '../abstracts/abstracts' as *;   -> variables, functions, mixins, placeholders
+
+@use 'settings';            // configuration only, no CSS output
+@use 'abstracts/abstracts';           // tokens only, no CSS output
+@use 'vendors/vendors';
+@use 'base/base';
+@use 'components/components';
+@use 'layout/layout';
+@use 'pages/pages';
+@use 'themes/themes';

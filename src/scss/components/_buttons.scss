@@ -1,0 +1,14 @@
+@use "../abstracts/abstracts" as *;
+
+.link-cta {
+  color: $color-heading;
+  background-color: transparent;
+  border: none;
+  letter-spacing: $letter-spacing-wide;
+  font-size: $font-size-body-m;
+  line-height: $line-height-body-m;
+  text-decoration: underline;
+  text-decoration-color: $color-accent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 14px;
+}

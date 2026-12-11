@@ -1,0 +1,13 @@
+@use "../abstracts/abstracts" as *;
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  &__logo {
+    color: $color-heading;
+    font-size: $font-size-heading-m;
+  }
+}

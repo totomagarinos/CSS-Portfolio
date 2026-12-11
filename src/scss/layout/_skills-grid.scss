@@ -1,0 +1,80 @@
+@use "../abstracts/abstracts" as *;
+
+// -----------------------------------------------------------------------------
+// Skills
+// -----------------------------------------------------------------------------
+// Measured on the three Figma frames (values are the divider rules):
+//
+//   frame    rules          width  x     first title below the rule
+//   mobile   2 (top+bottom)  343   16    41px
+//   tablet   1 (top only)    706   32    53px
+//   desktop  1 (top only)   1110  165    73px
+//
+// So the bottom rule exists ONLY on mobile. That is design, not a bug.
+
+.skills {
+  &__container {
+    @include container;
+    padding-block: 92px;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+
+    margin: 0;
+    padding-inline: 0;
+    padding-block: 40px;
+
+    list-style: none;
+    border-block: 1px solid $color-text;
+
+    @include mq("tablet") {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 52px;
+      padding-block: 52px 40px;
+      border-block-end: none;
+    }
+
+    @include mq("desktop") {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 58px;
+      padding-block: 72px 40px;
+    }
+  }
+}
+
+.skill {
+  text-align: center;
+
+  @include mq("tablet") {
+    text-align: left; // centered on mobile, left-aligned from tablet up
+  }
+
+  &__title {
+    margin: 0;
+    color: $color-heading;
+    font-size: 32px;
+    line-height: 40px;
+
+    @include mq("tablet") {
+      margin-block-end: 14px;
+      font-size: $font-size-heading-l;
+      line-height: $line-height-heading-l;
+      letter-spacing: $letter-spacing-heading-l;
+    }
+  }
+
+  &__experience {
+    margin: 0;
+    color: $color-text;
+    font-size: $font-size-body-m;
+    line-height: $line-height-body-m;
+
+    @include mq("tablet") {
+      font-size: $font-size-body-l;
+      line-height: $line-height-body-l;
+    }
+  }
+}

@@ -1,0 +1,11 @@
+@use "../abstracts/abstracts" as *;
+
+html * {
+  font-family: $font-family-base;
+}
+
+body {
+  overflow-x: hidden;
+  margin: 0;
+  background-color: $color-bg;
+}

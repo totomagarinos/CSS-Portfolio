@@ -1,0 +1,52 @@
+@use "../abstracts/abstracts" as *;
+
+.hero {
+  position: relative;
+  padding-top: 290px;
+
+  &__img {
+    position: absolute;
+    top: -110px;
+    left: 50%;
+    width: 174px;
+    transform: translateX(-50%);
+  }
+
+  &__rings {
+    position: absolute;
+    left: -10px;
+    top: 6px;
+    z-index: -1;
+  }
+
+  &__circle {
+    position: absolute;
+    right: -10px;
+    top: 140px;
+  }
+
+  &__content {
+    position: relative;
+    text-align: center;
+    margin: 8px;
+
+    &-title {
+      color: $color-heading;
+      font-size: 40px;
+      line-height: 40px;
+      letter-spacing: -1.14px;
+
+      span {
+        text-decoration: underline;
+        text-decoration-color: $color-accent;
+        text-underline-offset: 6px;
+      }
+    }
+
+    &-description {
+      color: $color-text;
+      font-size: $font-size-body-m;
+      line-height: $line-height-body-m;
+    }
+  }
+}

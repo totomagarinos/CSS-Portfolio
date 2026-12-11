@@ -1,0 +1,18 @@
+@use '../abstracts/abstracts' as *;
+
+// -----------------------------------------------------------------------------
+// Reset
+// -----------------------------------------------------------------------------
+// Without this, every element uses content-box: `width: 100%` + padding means
+// the element is WIDER than its parent. The container overflowed the viewport
+// and the skills rules ran all the way to the screen edges, hiding the margins
+// the design asks for.
+//
+// border-box makes width include padding and border, so a container with
+// `width: 100%; padding-inline: 16px` measures exactly 100% of its parent.
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

@@ -1,0 +1,68 @@
+@use 'sass:map';
+
+// =============================================================================
+// Mixins
+// =============================================================================
+// Reusable blocks that generate CSS. If it produces declarations, it belongs
+// here; if it produces a selector, it belongs in components/ or layout/.
+//
+// Every partial loads these through: @use '../abstracts/abstracts' as *;
+
+// -----------------------------------------------------------------------------
+// Breakpoints
+// -----------------------------------------------------------------------------
+// Mobile-first: base styles target mobile (375), then these widen the layout.
+// The names match the three Figma frames: Mobile 375, Tablet 768, Desktop 1440.
+
+$breakpoints: (
+  'tablet': 768px,
+  'desktop': 1200px,
+);
+
+@mixin mq($breakpoint) {
+  @if not map.has-key($breakpoints, $breakpoint) {
+    @error "Unknown breakpoint `#{$breakpoint}`. Available: #{map.keys($breakpoints)}.";
+  }
+
+  @media (min-width: map.get($breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Layout
+// -----------------------------------------------------------------------------
+// The design uses a 1110px content column. Side margins come from the frame
+// widths: 16px on mobile (375 - 343), 30px on tablet (768 - 708), and auto
+// centering on desktop (1440 - 1110 = 165 per side).
+
+$content-width: 1110px;
+
+@mixin container {
+  width: 100%;
+  max-width: $content-width;
+  margin-inline: auto;
+  padding-inline: 16px;
+
+  @include mq('tablet') {
+    padding-inline: 30px;
+  }
+
+  @include mq('desktop') {
+    padding-inline: 0;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Interaction
+// -----------------------------------------------------------------------------
+// Hover only where the pointer can actually hover. On touch devices :hover
+// sticks after a tap, which leaves elements stuck in their highlighted state.
+
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}

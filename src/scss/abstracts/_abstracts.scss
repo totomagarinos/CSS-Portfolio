@@ -1,0 +1,7 @@
+// Aggregates every abstract layer. @forward exposes their members (variables,
+// functions, mixins and placeholders) to any file that does @use '../abstracts'.
+
+@forward 'variables';
+@forward 'functions';
+@forward 'mixins';
+@forward 'placeholders';

@@ -1,0 +1,13 @@
+@use "../abstracts/abstracts" as *;
+
+.social {
+  display: flex;
+  gap: 1.5625rem;
+  list-style: none;
+  padding: 0;
+
+  &__item {
+    cursor: pointer;
+    width: 20px;
+  }
+}
